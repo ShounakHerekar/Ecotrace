@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSphere Edge AI — Carbon Analytics & Insights</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #080C14;
+            --bg-secondary: #111827;
+            --bg-glass: rgba(17, 24, 39, 0.6);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            
+            --color-text-primary: #F3F4F6;
+            --color-text-secondary: #9CA3AF;
+            --color-text-muted: #6B7280;
+            
+            --accent-green: #10B981;
+            --accent-green-glow: rgba(16, 185, 129, 0.2);
+            --accent-cyan: #06B6D4;
+            --accent-cyan-glow: rgba(6, 182, 212, 0.2);
+            
+            --gradient-primary: linear-gradient(135deg, #00F2FE 0%, #4FACFE 100%);
+            --gradient-eco: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            --gradient-accent: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+            
+            --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --shadow-neon: 0 0 20px rgba(6, 182, 212, 0.15);
+            --shadow-neon-green: 0 0 20px rgba(16, 185, 129, 0.15);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--color-text-primary);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.08) 0, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.08) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2.5rem;
+            background: rgba(8, 12, 20, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 2.2rem;
+            height: 2.2rem;
+            background: var(--gradient-eco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-neon-green);
+        }
+
+        .logo-icon svg {
+            width: 1.2rem;
+            height: 1.2rem;
+            fill: white;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffffff, #9CA3AF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .edge-badge {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: var(--accent-cyan);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-neon);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-cyan);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(6, 182, 212, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--color-text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .card-title svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--accent-green);
+        }
+
+        /* Baseline Profile Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+        }
+
+        .form-control {
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.75rem;
+            color: white;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.1);
+        }
+
+        /* Preset Stories */
+        .preset-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-preset {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--color-text-secondary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-preset:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Input Simulator */
+        .input-simulator {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .tab-bar {
+            display: flex;
+            background: #111827;
+            padding: 0.25rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--color-text-secondary);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .textarea-raw {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Buttons styling */
+        .btn-primary {
+            background: var(--gradient-eco);
+            border: none;
+            color: white;
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-neon-green);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-accent);
+            border: none;
+            color: white;
+            padding: 0.85rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-neon);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.3);
+        }
+
+        /* Visual Diff */
+        .visual-diff-box {
+            background: #0B0F19;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .diff-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .diff-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .diff-label.red { color: #EF4444; }
+        .diff-label.green { color: #10B981; }
+        .diff-label.cyan { color: #06B6D4; }
+
+        .diff-content {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            padding: 0.5rem;
+            border-radius: 6px;
+            word-break: break-all;
+        }
+
+        .diff-content.red-bg {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            color: #F87171;
+        }
+
+        .diff-content.green-bg {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            color: #34D399;
+        }
+
+        .diff-content.cyan-bg {
+            background: rgba(6, 182, 212, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            color: #22D3EE;
+        }
+
+        /* Metrics grid */
+        .metrics-inline {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .metric-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .metric-pill-val {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+        }
+        .metric-pill-lbl {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* Right Panel styling */
+        .gauge-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 0;
+            position: relative;
+        }
+
+        .gauge-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--bg-secondary) 60%, transparent 61%), 
+                        conic-gradient(var(--accent-cyan) var(--gauge-percent, 0%), rgba(255, 255, 255, 0.05) 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .gauge-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+
+        .gauge-unit {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .gauge-label {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* Terminals / Calculation Trails */
+        .calculation-trail {
+            background: #060913;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: var(--accent-cyan);
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        /* Tip Cards */
+        .tip-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            transition: var(--transition-smooth);
+        }
+
+        .tip-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(6, 182, 212, 0.2);
+            transform: translateX(3px);
+        }
+
+        .tip-number {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            color: var(--accent-cyan);
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tip-text {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--color-text-primary);
+        }
+
+        /* Challenge Card */
+        .challenge-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .challenge-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .challenge-savings {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .challenge-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .challenge-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.4;
+        }
+
+        .challenge-action {
+            align-self: flex-start;
+            margin-top: 0.5rem;
+        }
+
+        /* Checkbox Commit */
+        .commit-btn {
+            background: transparent;
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .commit-btn:hover {
+            background: var(--accent-green);
+            color: white;
+            box-shadow: var(--shadow-neon-green);
+        }
+
+        .commit-btn.completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            border-color: rgba(16, 185, 129, 0.4);
+            cursor: default;
+        }
+
+        /* Empty state styling */
+        .empty-insights {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            min-height: 350px;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .empty-insights svg {
+            width: 3.5rem;
+            height: 3.5rem;
+            color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Spinner */
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            border-top: 3px solid var(--accent-cyan);
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(17, 24, 39, 0.9);
+            border: 1px solid var(--accent-cyan);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-neon);
+            transform: translateY(150%);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Banner -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <!-- SVG Leaf Icon -->
+                <svg viewBox="0 0 24 24">
+                    <path d="M17,8C8,10 5.9,16.17 3.82,21.34C5.71,20 10.8,17.22 17,16.5C15.5,15 13.9,13 14,10.5C16.2,10.7 18.2,11.5 20,13C20,10.5 19.3,8.74 17,8M16,2C10.2,2 6.88,8.06 6,10C7.62,8.68 9.38,7.9 12,8C11.38,10.08 12.3,12.22 14.5,13.5C13.25,13.68 11.25,12.75 9,10.5C7.5,13.5 10.3,15.7 13.5,15.5C8.8,16.5 4.9,20 2,20C2,14.5 6,2 16,2Z" />
+                </svg>
+            </div>
+            <div class="logo-text">EcoSphere Edge AI</div>
+        </div>
+        <div class="edge-badge">
+            <div class="pulse-dot"></div>
+            Simulated Edge-AI Node
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main>
+        
+        <!-- Left Side: Client-Side Telemetry Simulation -->
+        <div class="left-column">
+            
+            <!-- Baseline Profile card -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    1. Onboarding Profile Baseline
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="region_zip">Region / Zip Code</label>
+                        <input type="text" id="region_zip" class="form-control" value="US-East-eGRID">
+                    </div>
+                    <div class="form-group">
+                        <label for="diet_type">Dietary Profile</label>
+                        <select id="diet_type" class="form-control">
+                            <option value="omnivore">Omnivore (Standard)</option>
+                            <option value="pescatarian">Pescatarian</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan (Low Carbon)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="home_size">Home Size (Sq Ft)</label>
+                        <input type="number" id="home_size" class="form-control" value="1800">
+                    </div>
+                    <div class="form-group">
+                        <label for="commute_method">Primary Transit</label>
+                        <select id="commute_method" class="form-control">
+                            <option value="drive_gas">SUV / Petrol Commuter</option>
+                            <option value="drive_ev">Electric Vehicle (EV)</option>
+                            <option value="transit">Public Rail/Bus</option>
+                            <option value="walk_bike">Active Walk/Cycle</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Sandbox Logger -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                        <line x1="7" y1="2" x2="7" y2="22" />
+                        <line x1="17" y1="2" x2="17" y2="22" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                    </svg>
+                    2. Local Telemetry Ingestion (Raw Sandbox)
+                </div>
+                
+                <div class="preset-container">
+                    <button class="btn-preset" onclick="loadStory('gas')">🚗 Gasoline Trip Preset</button>
+                    <button class="btn-preset" onclick="loadStory('receipt')">💳 Banking Receipt Preset</button>
+                    <button class="btn-preset" onclick="loadStory('data')">📱 High Data Stream Preset</button>
+                </div>
+                
+                <div class="input-simulator">
+                    <div class="tab-bar">
+                        <button class="tab-btn active" id="tab-sms" onclick="switchTab('sms')">SMS Banking Alerts</button>
+                        <button class="tab-btn" id="tab-location" onclick="switchTab('location')">GPS Speed/Motion</button>
+                        <button class="tab-btn" id="tab-network" onclick="switchTab('network')">Network Data Logs</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="raw_input_text">Telemetry Event Log (Raw Device Content)</label>
+                        <textarea id="raw_input_text" class="form-control textarea-raw" placeholder="Paste your raw notification, text, or speed logs..."></textarea>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="runPrivacyParsing()">
+                        Analyze Locally (PII Scrubbing)
+                    </button>
+                </div>
+
+                <!-- On-Device Privacy Parsing Output (Only runs locally in theory, displayed for simulation) -->
+                <div class="visual-diff-box" id="diff-box" style="display: none;">
+                    <div style="font-weight:600; font-size:0.9rem; color: var(--color-text-secondary);">
+                        On-Device Parsing Output (No PII leaves device)
+                    </div>
+                    
+                    <div class="diff-row">
+                        <div class="diff-label red">Raw Input Log</div>
+                        <div class="diff-content red-bg" id="diff-raw">...</div>
+                    </div>
+                    
+                    <div class="diff-row">
+                        <div class="diff-label green">Privacy-Scrubbed Text Payload</div>
+                        <div class="diff-content green-bg" id="diff-scrubbed">...</div>
+                    </div>
+                    
+                    <div class="diff-row">
+                        <div class="diff-label cyan">Extracted Structured Metric</div>
+                        <div class="metrics-inline" style="margin-top:0.25rem;">
+                            <div class="metric-pill">
+                                <span class="metric-pill-val" id="metric-value">0</span>
+                                <span class="metric-pill-lbl" id="metric-unit">Unit</span>
+                            </div>
+                            <div class="metric-pill">
+                                <span class="metric-pill-val" id="metric-category" style="text-transform: capitalize; color: var(--accent-cyan);">General</span>
+                                <span class="metric-pill-lbl">Telemetry Category</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-secondary" id="btn-transmit" onclick="transmitTelemetry()" style="margin-top: 1rem;">
+                        Securely Transmit Payload to Edge LLM API
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Right Side: AI Insights Dashboard -->
+        <div class="right-column">
+            
+            <div class="glass-card" style="position: sticky; top: 110px;">
+                <div class="card-title" style="color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.15)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-cyan)">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                        <polyline points="2 17 12 22 22 17" />
+                        <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                    Edge AI Coach Dashboard
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-insights" id="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                    <div>
+                        <p style="font-weight: 500; margin-bottom: 0.25rem;">Waiting for securely parsed telemetry payload...</p>
+                        <p style="font-size: 0.85rem;">Run local sandbox analysis on the left to transmit data to the AI engine.</p>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="empty-insights" id="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <p style="font-size: 0.9rem;">Simulating Edge-LLM context processing window...</p>
+                </div>
+
+                <!-- Realized Dashboard Insights -->
+                <div id="insights-container" style="display: none;">
+                    
+                    <!-- Gauge widget -->
+                    <div class="gauge-container">
+                        <div class="gauge-circle" id="gauge-circle">
+                            <span class="gauge-value" id="res-score">0.0</span>
+                            <span class="gauge-unit">kg CO₂e</span>
+                        </div>
+                        <span class="gauge-label">Total Period Footprint Load</span>
+                    </div>
+
+                    <!-- Math audit log -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="font-size: 0.8rem; font-weight:600; text-transform: uppercase; color:var(--color-text-secondary); margin-bottom: 0.5rem;">
+                            Carbon Math Audit (Explainable AI)
+                        </div>
+                        <div class="calculation-trail" id="res-audit">
+                            Calculating...
+                        </div>
+                    </div>
+
+                    <!-- Tips section -->
+                    <div style="margin-bottom: 1.5rem;">
+                        <div style="font-size: 0.8rem; font-weight:600; text-transform: uppercase; color:var(--color-text-secondary); margin-bottom: 0.5rem;">
+                            Actionable 80/20 tips
+                        </div>
+                        <div class="tip-list" id="res-tips">
+                            <!-- Injected tips -->
+                        </div>
+                    </div>
+
+                    <!-- Challenge Card -->
+                    <div class="challenge-card" id="res-challenge-box">
+                        <div class="challenge-header">
+                            <span class="challenge-badge">Recommended Challenge</span>
+                            <span class="challenge-savings" id="res-challenge-savings">-0.0 kg CO2e</span>
+                        </div>
+                        <div class="challenge-title" id="res-challenge-title">Title</div>
+                        <div class="challenge-desc" id="res-challenge-desc">Description</div>
+                        <div class="challenge-action">
+                            <button class="commit-btn" id="btn-challenge" onclick="commitChallenge()">Accept Challenge</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-notify">
+        <span style="font-size: 1.25rem;">✨</span>
+        <span id="toast-text">Payload parsed successfully!</span>
+    </div>
+
+    <!-- Script Log Logic -->
+    <script>
+        let currentTab = "sms";
+        let activeTelemetry = {
+            distance_miles: 0,
+            transport_mode: "walk_bike",
+            digital_gb: 0,
+            electricity_kwh: 0,
+            gas_liters: 0,
+            spend_dollars: 0,
+            spend_category: "general"
+        };
+
+        const presets = {
+            sms: {
+                gas: "BOFA Alert: Spent $48.52 at Shell Gas Pump #4 on Visa ending in 4921.",
+                receipt: "Capital One: Transaction approved for Whole Foods Market for $86.40 on card #1283.",
+                data: "Dear User, your mobile banking app completed a digital invoice download of $5.30 from merchant Zara App."
+            },
+            location: {
+                gas: "Activity detected: Travelling on State Route 4 Northbound. Distance: 15.6 miles. Average speed: 65 mph.",
+                receipt: "GPS log: Commute completed from Home to Work. Distance: 4.2 miles. Speed: 12 mph in electric vehicle.",
+                data: "Location monitor: Walked around City Park. Distance: 2.1 miles. Speed: 3 mph."
+            },
+            network: {
+                gas: "Background sync warning: Cellular data usage warning. Data transferred: 120 MB.",
+                receipt: "Data monitoring: Connected to local Wi-Fi. 500 MB data usage logged.",
+                data: "Network logger alert: HD Streaming download complete. Total Cellular data load: 8.5 GB transferred."
+            }
+        };
+
+        // Load Preset Stories
+        function loadStory(storyType) {
+            const val = presets[currentTab][storyType];
+            document.getElementById("raw_input_text").value = val;
+            showToast("Preset loaded into " + currentTab.toUpperCase() + " Sandbox!");
+        }
+
+        // Switch Active Device Log Tab
+        function switchTab(tabId) {
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById("tab-" + tabId).classList.add("active");
+            currentTab = tabId;
+            
+            // Set placeholder and clear area
+            const textEl = document.getElementById("raw_input_text");
+            textEl.value = "";
+            if (tabId === "sms") {
+                textEl.placeholder = "Example: Spent $45 at Exxon on Visa ending in 2940...";
+            } else if (tabId === "location") {
+                textEl.placeholder = "Example: Travelled 14 miles. Speed: 40 mph via diesel bus...";
+            } else if (tabId === "network") {
+                textEl.placeholder = "Example: Cell monitor: 5.2 GB data transfer logged...";
+            }
+        }
+
+        // Run On-Device Privacy Parsing (Local Regex Simulation)
+        async function runPrivacyParsing() {
+            const rawContent = document.getElementById("raw_input_text").value.trim();
+            if (!rawContent) {
+                alert("Please enter some raw telemetry text or load a preset first!");
+                return;
+            }
+
+            try {
+                const response = await fetch("/simulator/parse-raw-log", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ log_type: currentTab, content: rawContent })
+                });
+
+                if (!response.ok) throw new Error("Parsing failed");
+                const result = await response.json();
+
+                // Display Diff box
+                document.getElementById("diff-box").style.display = "flex";
+                document.getElementById("diff-raw").innerText = result.original_content;
+                document.getElementById("diff-scrubbed").innerText = result.scrubbed_content;
+                document.getElementById("metric-value").innerText = result.extracted_metric;
+                document.getElementById("metric-unit").innerText = result.metric_unit;
+                document.getElementById("metric-category").innerText = result.detected_category;
+
+                // Load parsed values into active telemetry storage
+                resetActiveTelemetry();
+                
+                const cat = result.detected_category;
+                const val = result.extracted_metric;
+
+                if (result.metric_unit === "USD") {
+                    activeTelemetry.spend_dollars = val;
+                    activeTelemetry.spend_category = cat;
+                } else if (result.metric_unit === "miles") {
+                    activeTelemetry.distance_miles = val;
+                    activeTelemetry.transport_mode = cat;
+                } else if (result.metric_unit === "GB") {
+                    activeTelemetry.digital_gb = val;
+                }
+
+                showToast("PII Scrubbed & Structured Metrics Extracted!");
+            } catch (err) {
+                alert("Error calling simulator parser API: " + err.message);
+            }
+        }
+
+        function resetActiveTelemetry() {
+            activeTelemetry = {
+                distance_miles: 0,
+                transport_mode: "walk_bike",
+                digital_gb: 0,
+                electricity_kwh: 0,
+                gas_liters: 0,
+                spend_dollars: 0,
+                spend_category: "general"
+            };
+        }
+
+        // Securely Transmit Anonymized payload to AI Coach
+        async function transmitTelemetry() {
+            const baseline = {
+                region_zip: document.getElementById("region_zip").value,
+                diet_type: document.getElementById("diet_type").value,
+                home_size_sqft: parseFloat(document.getElementById("home_size").value),
+                commute_method: document.getElementById("commute_method").value
+            };
+
+            // Inject baseline factors to telemetry for rich demonstration
+            if (activeTelemetry.electricity_kwh === 0) {
+                // Mock background household load based on square footage for context (e.g. 0.01 kWh per sq ft daily)
+                activeTelemetry.electricity_kwh = Math.round((baseline.home_size_sqft * 0.015) * 10) / 10;
+            }
+
+            const requestBody = {
+                baseline: baseline,
+                telemetry: activeTelemetry
+            };
+
+            // Switch layout states
+            document.getElementById("empty-state").style.display = "none";
+            document.getElementById("insights-container").style.display = "none";
+            document.getElementById("loading-state").style.display = "flex";
+
+            try {
+                const response = await fetch("/api/v1/insights/generate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) throw new Error("AI Insights Service Failed");
+                const insights = await response.json();
+
+                // Populate UI
+                document.getElementById("res-score").innerText = insights.carbon_score_kg.toFixed(1);
+                document.getElementById("res-audit").innerText = insights.calculation_audit;
+
+                // Adjust Gauge conic gradient based on carbon score (max out at 50 kg for visual scaling)
+                const percent = Math.min((insights.carbon_score_kg / 50) * 100, 100);
+                document.getElementById("gauge-circle").style.setProperty("--gauge-percent", percent + "%");
+
+                // Populate Tips list
+                const tipsContainer = document.getElementById("res-tips");
+                tipsContainer.innerHTML = "";
+                insights.actionable_tips.forEach((tip, idx) => {
+                    const card = document.createElement("div");
+                    card.className = "tip-card";
+                    card.innerHTML = `
+                        <div class="tip-number">${idx + 1}</div>
+                        <div class="tip-text">${tip}</div>
+                    `;
+                    tipsContainer.appendChild(card);
+                });
+
+                // Populate Challenge
+                document.getElementById("res-challenge-title").innerText = insights.micro_challenge.title;
+                document.getElementById("res-challenge-desc").innerText = insights.micro_challenge.description;
+                document.getElementById("res-challenge-savings").innerText = "-" + insights.micro_challenge.potential_co2_savings_kg.toFixed(1) + " kg CO2e";
+
+                // Reset challenge button
+                const challBtn = document.getElementById("btn-challenge");
+                challBtn.innerText = "Accept Challenge";
+                challBtn.className = "commit-btn";
+                challBtn.disabled = false;
+
+                // Display insights
+                document.getElementById("loading-state").style.display = "none";
+                document.getElementById("insights-container").style.display = "block";
+                
+                showToast("Edge AI Coach generated structured 80/20 tips!");
+            } catch (err) {
+                document.getElementById("loading-state").style.display = "none";
+                document.getElementById("empty-state").style.display = "flex";
+                alert("Failed to contact Edge Insights API. Check your backend server logs.\nDetail: " + err.message);
+            }
+        }
+
+        // Commit Challenge Interaction
+        function commitChallenge() {
+            const challBtn = document.getElementById("btn-challenge");
+            challBtn.innerText = "✓ Committed!";
+            challBtn.className = "commit-btn completed";
+            challBtn.disabled = true;
+            
+            showToast("Challenge Accepted! Good luck reducing your footprint! 🌱");
+        }
+
+        // Toast Notification System
+        function showToast(text) {
+            const toast = document.getElementById("toast-notify");
+            document.getElementById("toast-text").innerText = text;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3000);
+        }
+
+        // Preload default tab instructions
+        switchTab("sms");
+    </script>
+</body>
+</html>
