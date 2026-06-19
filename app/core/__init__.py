@@ -1,1 +1,1 @@
-# Core configuration package initialization
+"""Core configuration, constants, exceptions, and security utilities."""

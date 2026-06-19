@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EcoSphere Edge AI — Privacy-first carbon footprint tracking platform with on-device PII scrubbing and AI-powered carbon coaching.">
     <title>EcoSphere Edge AI — Carbon Analytics & Insights</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -671,12 +672,49 @@
         .toast.show {
             transform: translateY(0);
         }
+        /* Skip to content link (accessibility) */
+        .skip-to-content {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            padding: 1rem 2rem;
+            background: var(--accent-cyan);
+            color: #000;
+            font-weight: 700;
+            z-index: 9999;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+            transition: top 0.2s;
+        }
+        .skip-to-content:focus {
+            top: 0;
+        }
+
+        /* Respect user preference for reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .pulse-dot {
+                animation: none;
+            }
+        }
+
+        /* Focus visible outline for keyboard navigation */
+        :focus-visible {
+            outline: 2px solid var(--accent-cyan);
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body>
+    <a href="#main-content" class="skip-to-content" aria-label="Skip to main content">Skip to main content</a>
 
     <!-- Header Banner -->
-    <header>
+    <header role="banner">
         <div class="logo-container">
             <div class="logo-icon">
                 <!-- SVG Leaf Icon -->
@@ -691,9 +729,32 @@
             Simulated Edge-AI Node
         </div>
     </header>
+    
+    <!-- Quick Demo Instructions (Full Width) -->
+    <div style="max-width: 1400px; margin: 1.5rem auto 0 auto; padding: 0 2rem;">
+        <details class="glass-card" style="padding: 1.25rem 2rem; margin-bottom: 0;" open>
+            <summary style="font-weight: 700; font-size: 1.1rem; cursor: pointer; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem; outline: none; list-style: none; user-select: none;">
+                <span>💡</span> Quick Judge Demo Instructions (Click to Toggle)
+            </summary>
+            <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.6; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                <div>
+                    <strong style="color: white; display: block; margin-bottom: 0.25rem;">1. Select & Load Preset</strong>
+                    Under Section 2, click a preset button (e.g., 🚗 <i>Gasoline Trip</i>) to automatically load messy text containing card numbers and transaction details.
+                </div>
+                <div>
+                    <strong style="color: white; display: block; margin-bottom: 0.25rem;">2. Parse & Scrub Locally</strong>
+                    Click <b>Analyze Locally</b>. Watch the local regex engine scrub names and credit card details and extract the raw values for privacy protection.
+                </div>
+                <div>
+                    <strong style="color: white; display: block; margin-bottom: 0.25rem;">3. Generate Edge AI Insights</strong>
+                    Click <b>Securely Transmit Payload</b>. The app sends the scrubbed data to the backend, returning carbon math audits, tips, and micro-challenges!
+                </div>
+            </div>
+        </details>
+    </div>
 
     <!-- Main Workspace Container -->
-    <main>
+    <main id="main-content" role="main">
         
         <!-- Left Side: Client-Side Telemetry Simulation -->
         <div class="left-column">
@@ -710,11 +771,11 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="region_zip">Region / Zip Code</label>
-                        <input type="text" id="region_zip" class="form-control" value="US-East-eGRID">
+                        <input type="text" id="region_zip" class="form-control" value="US-East-eGRID" aria-label="Regional zip code">
                     </div>
                     <div class="form-group">
                         <label for="diet_type">Dietary Profile</label>
-                        <select id="diet_type" class="form-control">
+                        <select id="diet_type" class="form-control" aria-label="Diet type">
                             <option value="omnivore">Omnivore (Standard)</option>
                             <option value="pescatarian">Pescatarian</option>
                             <option value="vegetarian">Vegetarian</option>
@@ -723,11 +784,11 @@
                     </div>
                     <div class="form-group">
                         <label for="home_size">Home Size (Sq Ft)</label>
-                        <input type="number" id="home_size" class="form-control" value="1800">
+                        <input type="number" id="home_size" class="form-control" value="1800" aria-label="Home size in square feet">
                     </div>
                     <div class="form-group">
                         <label for="commute_method">Primary Transit</label>
-                        <select id="commute_method" class="form-control">
+                        <select id="commute_method" class="form-control" aria-label="Commute method">
                             <option value="drive_gas">SUV / Petrol Commuter</option>
                             <option value="drive_ev">Electric Vehicle (EV)</option>
                             <option value="transit">Public Rail/Bus</option>
@@ -756,15 +817,15 @@
                 </div>
                 
                 <div class="input-simulator">
-                    <div class="tab-bar">
-                        <button class="tab-btn active" id="tab-sms" onclick="switchTab('sms')">SMS Banking Alerts</button>
-                        <button class="tab-btn" id="tab-location" onclick="switchTab('location')">GPS Speed/Motion</button>
-                        <button class="tab-btn" id="tab-network" onclick="switchTab('network')">Network Data Logs</button>
+                    <div class="tab-bar" role="tablist" aria-label="Telemetry Input Type">
+                        <button class="tab-btn active" id="tab-sms" role="tab" aria-selected="true" aria-controls="raw_input_text" tabindex="0" onclick="switchTab('sms')">SMS Banking Alerts</button>
+                        <button class="tab-btn" id="tab-location" role="tab" aria-selected="false" aria-controls="raw_input_text" tabindex="-1" onclick="switchTab('location')">GPS Speed/Motion</button>
+                        <button class="tab-btn" id="tab-network" role="tab" aria-selected="false" aria-controls="raw_input_text" tabindex="-1" onclick="switchTab('network')">Network Data Logs</button>
                     </div>
                     
                     <div class="form-group">
                         <label for="raw_input_text">Telemetry Event Log (Raw Device Content)</label>
-                        <textarea id="raw_input_text" class="form-control textarea-raw" placeholder="Paste your raw notification, text, or speed logs..."></textarea>
+                        <textarea id="raw_input_text" class="form-control textarea-raw" placeholder="Paste your raw notification, text, or speed logs..." aria-label="Raw notification text input"></textarea>
                     </div>
                     
                     <button class="btn-primary" onclick="runPrivacyParsing()">
@@ -773,7 +834,7 @@
                 </div>
 
                 <!-- On-Device Privacy Parsing Output (Only runs locally in theory, displayed for simulation) -->
-                <div class="visual-diff-box" id="diff-box" style="display: none;">
+                <div class="visual-diff-box" id="diff-box" role="status" aria-live="polite" style="display: none;">
                     <div style="font-weight:600; font-size:0.9rem; color: var(--color-text-secondary);">
                         On-Device Parsing Output (No PII leaves device)
                     </div>
@@ -802,7 +863,7 @@
                         </div>
                     </div>
 
-                    <button class="btn-secondary" id="btn-transmit" onclick="transmitTelemetry()" style="margin-top: 1rem;">
+                    <button class="btn-secondary" id="btn-transmit" onclick="transmitTelemetry()" style="margin-top: 1rem;" aria-label="Securely transmit telemetry payload">
                         Securely Transmit Payload to Edge LLM API
                     </button>
                 </div>
@@ -824,7 +885,7 @@
                 </div>
 
                 <!-- Empty State -->
-                <div class="empty-insights" id="empty-state">
+                <div class="empty-insights" id="empty-state" role="status">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
                         <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
@@ -837,13 +898,13 @@
                 </div>
 
                 <!-- Loading State -->
-                <div class="empty-insights" id="loading-state" style="display: none;">
+                <div class="empty-insights" id="loading-state" role="status" aria-live="polite" style="display: none;">
                     <div class="spinner"></div>
                     <p style="font-size: 0.9rem;">Simulating Edge-LLM context processing window...</p>
                 </div>
 
                 <!-- Realized Dashboard Insights -->
-                <div id="insights-container" style="display: none;">
+                <div id="insights-container" role="region" aria-live="polite" aria-label="AI Insights Results" style="display: none;">
                     
                     <!-- Gauge widget -->
                     <div class="gauge-container">
@@ -883,7 +944,7 @@
                         <div class="challenge-title" id="res-challenge-title">Title</div>
                         <div class="challenge-desc" id="res-challenge-desc">Description</div>
                         <div class="challenge-action">
-                            <button class="commit-btn" id="btn-challenge" onclick="commitChallenge()">Accept Challenge</button>
+                            <button class="commit-btn" id="btn-challenge" onclick="commitChallenge()" aria-label="Accept this micro-challenge">Accept Challenge</button>
                         </div>
                     </div>
 
@@ -896,7 +957,7 @@
     </main>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast-notify">
+    <div class="toast" id="toast-notify" role="alert" aria-live="assertive">
         <span style="font-size: 1.25rem;">✨</span>
         <span id="toast-text">Payload parsed successfully!</span>
     </div>
@@ -941,8 +1002,15 @@
 
         // Switch Active Device Log Tab
         function switchTab(tabId) {
-            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
-            document.getElementById("tab-" + tabId).classList.add("active");
+            document.querySelectorAll(".tab-btn").forEach(btn => {
+                btn.classList.remove("active");
+                btn.setAttribute("aria-selected", "false");
+                btn.setAttribute("tabindex", "-1");
+            });
+            const activeBtn = document.getElementById("tab-" + tabId);
+            activeBtn.classList.add("active");
+            activeBtn.setAttribute("aria-selected", "true");
+            activeBtn.setAttribute("tabindex", "0");
             currentTab = tabId;
             
             // Set placeholder and clear area
@@ -956,6 +1024,23 @@
                 textEl.placeholder = "Example: Cell monitor: 5.2 GB data transfer logged...";
             }
         }
+
+        // Add keyboard navigation for accessible tabs (Left/Right Arrows)
+        document.querySelector(".tab-bar").addEventListener("keydown", (e) => {
+            const tabs = ["sms", "location", "network"];
+            let idx = tabs.indexOf(currentTab);
+            if (e.key === "ArrowRight") {
+                e.preventDefault();
+                idx = (idx + 1) % tabs.length;
+                switchTab(tabs[idx]);
+                document.getElementById("tab-" + tabs[idx]).focus();
+            } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                idx = (idx - 1 + tabs.length) % tabs.length;
+                switchTab(tabs[idx]);
+                document.getElementById("tab-" + tabs[idx]).focus();
+            }
+        });
 
         // Run On-Device Privacy Parsing (Local Regex Simulation)
         async function runPrivacyParsing() {

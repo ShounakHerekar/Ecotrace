@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyo
 
 # Environments
 .env
@@ -21,10 +22,29 @@ venv.bak/
 *.sln
 *.swp
 
-# Testing
+# Testing & QA (local only — do NOT deploy)
+test_app.py
+uat_test.py
+diagnose_gemini.py
 .pytest_cache/
 .coverage
 htmlcov/
+pytest.ini
+setup.cfg
 
-# Logs
+# Logs & temp files
 *.log
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Agent workspace (local only)
+.gemini/

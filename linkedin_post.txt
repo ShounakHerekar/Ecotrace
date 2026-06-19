@@ -1,0 +1,27 @@
+🚀 I am thrilled to share the project I built for the Prompt Wars Hackathon: EcoSphere Edge AI! 🌱
+
+Our carbon footprint tracking shouldn't cost us our data privacy. Traditional trackers force users to upload raw bank alerts or continuous GPS streams. I designed a privacy-first, Edge-AI alternative that completely decouples personal identity from carbon calculations.
+
+🎯 THE AIM
+Showcase how we can scrub sensitive PII locally and transmit only anonymous numerical vectors (miles, USD spent, GB used) to the cloud. In production, this will run entirely on the device's hardware NPU (using Google's Gemini Nano / Llama-3-8B), ensuring zero cloud data leakage.
+
+⚙️ THE BACKEND IMPLEMENTATION
+I built the backend using FastAPI, Pydantic, and the new google-genai SDK, structured around 5 core elements:
+1️⃣ On-Device Privacy Parsing (Simulation): A local regex engine automatically redacts 16-digit card numbers and names from raw logs before sending data.
+2️⃣ Pydantic Schema Validation: Validates incoming telemetry payloads at the API gateway to prevent malformed injections.
+3️⃣ Carbon Calculation Service: Computes static footprint scores (kg CO2e) using standard emission factors, acting as a mathematical verification baseline.
+4️⃣ Structured LLM Orchestrator: Queries Gemini 3.5 Flash using structured output validation (Pydantic schema passed directly to the API) to return a clean JSON containing a math audit, 80/20 tips, and weekly challenges.
+5️⃣ Fail-Safe Fallback: If the Gemini API experiences temporary 429 rate limits or 503 overloads, the backend automatically catches the exception and falls back to a local rules engine so the UI never crashes.
+
+🎮 Try it yourself in 30 seconds:
+1. Open the demo link below.
+2. Select a preset (like 🚗 "Gasoline Trip" or 💳 "Banking Receipt").
+3. Click "Analyze Locally" to see the PII scrubbing, then click "Securely Transmit Payload" to watch the Gemini AI Coach generate structured insights!
+* You can also paste your own real-world bank alerts or GPS logs—the parser is fully robust!
+
+👉 Live Demo (FastAPI on Render): [Paste your Render URL here]
+👉 Github Repository: [Paste your Github Repo URL here]
+
+Shoutout to the Prompt Wars organizers for an amazing challenge! Let’s keep coding for a sustainable future. 💻✨
+
+#FastAPI #GeminiAPI #GenAI #PromptEngineering #Sustainability #Hackathon #SoloDeveloper #WebDevelopment

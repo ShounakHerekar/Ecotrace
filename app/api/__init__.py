@@ -1,1 +1,1 @@
-# API routing package initialization
+"""API router modules."""

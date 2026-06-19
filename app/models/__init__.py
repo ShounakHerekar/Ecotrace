@@ -1,1 +1,1 @@
-# Models package initialization
+"""Pydantic data models and API schemas."""
